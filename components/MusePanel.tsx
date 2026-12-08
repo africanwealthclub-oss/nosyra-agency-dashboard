@@ -44,7 +44,7 @@ export default function MusePanel() {
   return (
     <SectionCard>
       <div className="flex flex-col">
-        <h3 id="activity-title" className="pb-1 text-base font-semibold text-navy">
+        <h3 className="pb-1 text-base font-semibold text-navy">
           What Muse runs for the agency
         </h3>
 

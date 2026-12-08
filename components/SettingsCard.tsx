@@ -12,9 +12,13 @@ export default function SettingsCard() {
   return (
     <SectionCard>
       <div className="divide-y divide-border">
+        {/* Phone: label above value (§15.10); tablet/desktop keep the key column. */}
         {SETTINGS.map((row) => (
-          <div key={row.key} className="flex items-baseline gap-4 py-3 first:pt-0 last:pb-0">
-            <p className="w-[140px] shrink-0 text-[13px] font-semibold text-muted lg:w-[220px]">
+          <div
+            key={row.key}
+            className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0 md:flex-row md:items-baseline md:gap-4"
+          >
+            <p className="shrink-0 text-[13px] font-semibold text-muted md:w-[140px] lg:w-[220px]">
               {row.key}
             </p>
             <p className="min-w-0 flex-1 text-sm text-ink">{row.value}</p>

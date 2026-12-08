@@ -29,8 +29,9 @@ export function EmailsChart() {
         <div
           role="img"
           aria-label="Bar chart of emails sent per day, 1 to 7 December 2026: 1, 11, 349, 325, 584, 707 and 199. Total 2,176 emails. 6 December is the peak day with 707."
-          className="flex items-end justify-center gap-2 pt-4"
+          className="overflow-x-auto"
         >
+          <div className="mx-auto flex w-max min-w-full items-end justify-center gap-2 pt-4">
           {EMAILS.map((bar) => (
             <div
               key={bar.date}
@@ -46,6 +47,7 @@ export function EmailsChart() {
               <p className="text-xs text-muted">{bar.date}</p>
             </div>
           ))}
+          </div>
         </div>
         <p className="text-xs text-muted">
           Bars start at zero. 6 Dec is the peak day (707).
@@ -66,24 +68,30 @@ export function HillsPhasesChart() {
         <div
           role="img"
           aria-label="Horizontal bar chart of Hills phases: Phase 1 GH¢14,000, Phase 2 GH¢26,000, Phase 3 GH¢32,000. Total GH¢72,000."
-          className="flex flex-col justify-center gap-4 py-4"
         >
+          <div className="flex flex-col justify-center gap-4 py-4">
           {PHASES.map((phase) => (
             <div key={phase.name} className="flex items-center gap-3">
               <p className="w-[70px] shrink-0 text-sm font-semibold text-ink">
                 {phase.name}
               </p>
-              <div
-                style={{ width: `${phase.length}px` }}
-                className={`h-5 min-w-0 rounded ${
-                  phase.amount === "GH¢32,000" ? "bg-navy" : "bg-cyan"
-                }`}
-              />
+              {/* Bar lengths are proportional to phase / GH¢32,000: the track
+                  caps at 300 px on desktop and shrinks with the card on phone
+                  (§15.5 — re-composed, not shrunk). */}
+              <div className="min-w-0 max-w-[300px] flex-1">
+                <div
+                  style={{ width: `${(phase.length / 300) * 100}%` }}
+                  className={`h-5 rounded ${
+                    phase.amount === "GH¢32,000" ? "bg-navy" : "bg-cyan"
+                  }`}
+                />
+              </div>
               <p className="shrink-0 text-sm font-bold tabular-nums text-navy">
                 {phase.amount}
               </p>
             </div>
           ))}
+          </div>
         </div>
         <p className="text-xs text-muted">
           Phases — 50% to start, 50% on delivery.

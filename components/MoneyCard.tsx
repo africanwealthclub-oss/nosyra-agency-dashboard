@@ -3,8 +3,9 @@ import SectionCard from "./SectionCard";
 export default function MoneyCard() {
   return (
     <SectionCard>
-      <div className="flex flex-col">
-        <div className="flex flex-col">
+      {/* Two-column at tablet/desktop (§15.5), stacked on phone. */}
+      <div className="flex flex-col md:flex-row md:items-stretch md:gap-6">
+        <div className="flex flex-1 flex-col justify-center">
           <p className="text-[13px] font-semibold text-muted">
             After the Hills first payment lands
           </p>
@@ -16,8 +17,8 @@ export default function MoneyCard() {
           </p>
           <p className="mt-2 text-[13px] text-muted">Jiji, Ikeja</p>
         </div>
-        <div aria-hidden="true" className="my-5 h-px bg-border" />
-        <div className="flex flex-col">
+        <div aria-hidden="true" className="my-5 h-px bg-border md:my-0 md:w-px md:shrink-0" />
+        <div className="flex flex-col justify-center md:w-[300px] md:shrink-0">
           <p className="text-[13px] font-semibold text-muted">
             Left in hand after the laptop
           </p>

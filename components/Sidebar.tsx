@@ -23,13 +23,13 @@ export const NAV_ITEMS: {
   href: string;
   Icon: (props: { size?: number; className?: string }) => React.ReactNode;
 }[] = [
-  { id: "overview", label: "Overview", href: "#today", Icon: IconGrid },
-  { id: "clients", label: "Clients", href: "#clients", Icon: IconUsers },
-  { id: "outreach", label: "Outreach", href: "#outreach", Icon: IconSend },
-  { id: "followups", label: "Follow-ups", href: "#followups", Icon: IconClock },
-  { id: "content", label: "Content", href: "#content", Icon: IconPenLine },
-  { id: "finance", label: "Finance", href: "#finance", Icon: IconWallet },
-  { id: "settings", label: "Settings", href: "#settings", Icon: IconSettings },
+  { id: "overview", label: "Overview", href: "/", Icon: IconGrid },
+  { id: "clients", label: "Clients", href: "/clients", Icon: IconUsers },
+  { id: "outreach", label: "Outreach", href: "/outreach", Icon: IconSend },
+  { id: "followups", label: "Follow-ups", href: "/follow-ups", Icon: IconClock },
+  { id: "content", label: "Content", href: "/content", Icon: IconPenLine },
+  { id: "finance", label: "Finance", href: "/finance", Icon: IconWallet },
+  { id: "settings", label: "Settings", href: "/settings", Icon: IconSettings },
 ];
 
 export default function Sidebar({
@@ -40,7 +40,7 @@ export default function Sidebar({
   onNavigate?: (id: NavId) => void;
 }) {
   return (
-    <div className="flex h-full w-[248px] flex-col gap-5 bg-navy p-5">
+    <div className="flex h-full w-full flex-col gap-5 bg-navy p-5">
       <div className="flex items-center gap-3">
         <div
           aria-hidden="true"
@@ -63,7 +63,7 @@ export default function Sidebar({
             <a
               key={id}
               href={href}
-              aria-current={isActive ? "true" : undefined}
+              aria-current={isActive ? "page" : undefined}
               onClick={() => onNavigate?.(id)}
               className={`relative flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm ${
                 isActive
@@ -77,7 +77,10 @@ export default function Sidebar({
                   className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-sm bg-cyan"
                 />
               )}
-              <Icon size={16} className="shrink-0" />
+              <Icon
+                size={16}
+                className={isActive ? "shrink-0 text-cyan" : "shrink-0 text-[#E8EEF2]"}
+              />
               <span>{label}</span>
             </a>
           );

@@ -40,6 +40,13 @@
   body {
     @apply bg-bg font-sans text-ink antialiased;
   }
+
+  /* Visible keyboard focus on every interactive element (dashboard-admin-ui
+     measurable rule; the accent-dark token keeps it inside the system). */
+  :focus-visible {
+    outline: 2px solid var(--color-cyan-dark);
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

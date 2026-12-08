@@ -2,13 +2,11 @@ import { useState, type RefObject } from "react";
 import { IconClose, IconMenu, IconSearch } from "./icons";
 
 export default function TopHeader({
-  query,
-  onQueryChange,
+  title = "Overview",
   onMenuClick,
   menuButtonRef,
 }: {
-  query: string;
-  onQueryChange: (value: string) => void;
+  title?: string;
   onMenuClick: () => void;
   menuButtonRef: RefObject<HTMLButtonElement | null>;
 }) {
@@ -29,22 +27,19 @@ export default function TopHeader({
 
         <div className="min-w-0 flex-1">
           <h1 className="truncate font-display text-xl font-bold text-navy">
-            Overview
+            {title}
           </h1>
           <p className="text-[13px] text-muted">Tuesday 8 December 2026</p>
         </div>
 
-        <div className="relative hidden shrink-0 md:block">
-          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted">
-            <IconSearch size={16} />
-          </span>
+        {/* Visual-only search (§11.3, §15.10): no icon on desktop/tablet —
+            a 16 px icon would clip the placeholder. */}
+        <div className="hidden shrink-0 md:block">
           <input
             type="search"
-            value={query}
-            onChange={(event) => onQueryChange(event.target.value)}
             placeholder="Search firms, deals, posts…"
             aria-label="Search firms, deals, posts"
-            className="h-10 w-[320px] rounded-lg border border-border bg-bg pl-9 pr-3 text-sm text-ink placeholder:text-muted focus:border-cyan-dark focus:outline-none"
+            className="h-10 w-[240px] rounded-lg border border-border bg-bg px-3 text-sm text-ink placeholder:text-muted focus:border-cyan-dark focus:outline-none lg:w-[320px]"
           />
         </div>
 
@@ -65,7 +60,8 @@ export default function TopHeader({
           >
             OC
           </div>
-          <div className="hidden md:block">
+          {/* Name block: desktop only — tablet/phone show the avatar only (§15.5). */}
+          <div className="hidden lg:block">
             <p className="text-sm font-semibold leading-tight text-navy">
               Obi Chinonso
             </p>
@@ -82,8 +78,6 @@ export default function TopHeader({
             </span>
             <input
               type="search"
-              value={query}
-              onChange={(event) => onQueryChange(event.target.value)}
               placeholder="Search firms, deals, posts…"
               aria-label="Search firms, deals, posts"
               autoFocus
