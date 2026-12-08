@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700&display=swap');
+@import "tailwindcss";
+
+/* Nosyra · Light — tokens from design/tokens.tailwind.css (v3, single source of truth) */
+@theme {
+  --color-navy: #16324F;
+  --color-navy-deep: #0E2233;
+  --color-cyan: #29B6E8;
+  --color-cyan-dark: #0B7CA6;
+  --color-cyan-soft: #E4F4FC;
+  --color-bg: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F8FAFB;
+  --color-ink: #14222E;
+  --color-muted: #5A6C7C;
+  --color-border: #E3E9EF;
+  --color-border-strong: #CBD6DF;
+  --color-success: #1F9D63;
+  --color-warning: #B7791F;
+  --color-danger: #C0392B;
+  --color-danger-soft: #FBEDEB;
+  --color-amber-soft: #FBF3DF;
+  --color-success-soft: #E5F5EC;
+  --color-navy-soft: #E8EEF3;
+  /* Header-only secondary text on navy (spec §3.1: pale, not a token) */
+  --color-pale: #B9D2E4;
+  --radius-card: 16px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(14, 34, 51, 0.06);
+  --font-display: "Sora", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
